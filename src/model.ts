@@ -87,15 +87,15 @@ export function anthropicChooser(model = "claude-opus-5-5", effort: "low" | "med
         messages: [{ role: "user", content: describe(req) }],
       });
       const usage = {
-  model,
-  input_tokens: res.usage.input_tokens,
-  output_tokens: res.usage.output_tokens,
-  cost_usd: estimateCostUsd(
-    model,
-    res.usage.input_tokens,
-    res.usage.output_tokens,
-  ),
-};
+        model,
+        input_tokens: res.usage.input_tokens,
+        output_tokens: res.usage.output_tokens,
+        cost_usd: estimateCostUsd(
+          model,
+          res.usage.input_tokens,
+          res.usage.output_tokens,
+        ),
+      };
       if (res.stop_reason === "refusal" || res.stop_reason === "max_tokens" || res.parsed_output == null) {
         return { picks: [], none_reason: null, usage, schema_ok: false, schema_problem: `stop_reason ${res.stop_reason}` };
       }
